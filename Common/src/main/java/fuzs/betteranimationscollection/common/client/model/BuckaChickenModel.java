@@ -1,6 +1,7 @@
 package fuzs.betteranimationscollection.common.client.model;
 
 import fuzs.betteranimationscollection.common.client.element.BuckaChickenElement;
+import fuzs.betteranimationscollection.common.client.element.ModelElements;
 import fuzs.betteranimationscollection.common.client.element.SoundBasedElement;
 import fuzs.puzzleslib.common.api.client.renderer.v2.RenderStateExtraData;
 import net.minecraft.client.model.animal.chicken.AdultChickenModel;
@@ -35,14 +36,14 @@ public class BuckaChickenModel extends AdultChickenModel {
     public static LayerDefinition createAnimatedBodyLayer() {
         LayerDefinition layerDefinition = AdultChickenModel.createBodyLayer();
         MeshDefinition meshDefinition = layerDefinition.mesh;
-        modifyMesh(meshDefinition.getRoot(), BuckaChickenElement.slimBill);
+        modifyMesh(meshDefinition.getRoot(), ModelElements.BUCKA_BUCKA_CHICKEN.value().slimBill);
         return layerDefinition;
     }
 
     public static LayerDefinition createAnimatedColdBodyLayer() {
         LayerDefinition layerDefinition = ColdChickenModel.createBodyLayer();
         MeshDefinition meshDefinition = layerDefinition.mesh;
-        modifyMesh(meshDefinition.getRoot(), BuckaChickenElement.slimBill);
+        modifyMesh(meshDefinition.getRoot(), ModelElements.BUCKA_BUCKA_CHICKEN.value().slimBill);
         return layerDefinition;
     }
 
@@ -97,8 +98,9 @@ public class BuckaChickenModel extends AdultChickenModel {
             this.billBottom.xRot = 0.0F;
         }
 
-        if (state.flapSpeed == 0 && BuckaChickenElement.moveWings) {
-            float wingSwingAmount = state.walkAnimationSpeed * BuckaChickenElement.wingAnimationSpeed * 0.1F;
+        BuckaChickenElement element = ModelElements.BUCKA_BUCKA_CHICKEN.value();
+        if (state.flapSpeed == 0 && element.moveWings) {
+            float wingSwingAmount = state.walkAnimationSpeed * element.wingAnimationSpeed * 0.1F;
             float wingFlapRot = Mth.sin(state.walkAnimationPos) * wingSwingAmount + wingSwingAmount;
             this.rightWing.zRot = -wingFlapRot;
             this.leftWing.zRot = wingFlapRot;
@@ -108,14 +110,14 @@ public class BuckaChickenModel extends AdultChickenModel {
             this.leftWing.zRot = flapSpeed;
         }
 
-        if (BuckaChickenElement.moveHead) {
-            this.head.z += Mth.cos(state.walkAnimationPos) * BuckaChickenElement.headAnimationSpeed * 0.5F
+        if (element.moveHead) {
+            this.head.z += Mth.cos(state.walkAnimationPos) * element.headAnimationSpeed * 0.5F
                     * state.walkAnimationSpeed * state.ageScale;
         }
 
-        if (BuckaChickenElement.moveWattles) {
+        if (element.moveWattles) {
             this.redThing.zRot =
-                    Mth.sin(state.walkAnimationPos) * (float) BuckaChickenElement.wattlesAnimationSpeed * 0.1F
+                    Mth.sin(state.walkAnimationPos) * (float) element.wattlesAnimationSpeed * 0.1F
                             * state.walkAnimationSpeed;
         }
     }

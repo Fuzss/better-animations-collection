@@ -1,6 +1,7 @@
 package fuzs.betteranimationscollection.common.client.model;
 
 import fuzs.betteranimationscollection.common.client.element.JigglySlimeElement;
+import fuzs.betteranimationscollection.common.client.element.ModelElements;
 import fuzs.puzzleslib.common.api.client.renderer.v2.RenderStateExtraData;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.monster.slime.SlimeModel;
@@ -35,8 +36,9 @@ public class JigglySlimeModel extends SlimeModel {
         float walkAnimationPos = RenderStateExtraData.getOrDefault(renderState,
                 JigglySlimeElement.WALK_ANIMATION_POS_PROPERTY,
                 0.0F);
-        float progress = walkAnimationPos + renderState.ageInTicks * JigglySlimeElement.animationSpeed / 15.0F;
-        float magnitude = JigglySlimeElement.animationSpeed / 20.0F;
+        JigglySlimeElement element = ModelElements.JIGGLY_LIQUIDY_SLIME.value();
+        float progress = walkAnimationPos + renderState.ageInTicks * element.animationSpeed / 15.0F;
+        float magnitude = element.animationSpeed / 20.0F;
         float targetSquish = RenderStateExtraData.getOrDefault(renderState,
                 JigglySlimeElement.TARGET_SQUISH_PROPERTY,
                 0.0F);

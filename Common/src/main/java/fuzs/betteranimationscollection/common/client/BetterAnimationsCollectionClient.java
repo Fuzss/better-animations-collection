@@ -11,6 +11,7 @@ import fuzs.puzzleslib.common.api.client.core.v1.context.ResourcePackReloadListe
 import fuzs.puzzleslib.common.api.client.event.v1.renderer.ExtractEntityRenderStateCallback;
 import fuzs.puzzleslib.common.api.event.v1.entity.EntityTickEvents;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
+import net.minecraft.core.Holder;
 import net.minecraft.world.entity.Entity;
 
 public class BetterAnimationsCollectionClient implements ClientModConstructor {
@@ -23,8 +24,8 @@ public class BetterAnimationsCollectionClient implements ClientModConstructor {
     private static void registerEventHandlers() {
         EntityTickEvents.START.register(RemoteSoundHandler.INSTANCE::onStartEntityTick);
         ExtractEntityRenderStateCallback.EVENT.register((Entity entity, EntityRenderState state, float partialTick) -> {
-            ModelElements.forEach((ModelElement modelElement) -> {
-                modelElement.onExtractRenderState(entity, state, partialTick);
+            ModelElements.forEach((Holder<ModelElement> holder) -> {
+                holder.value().onExtractRenderState(entity, state, partialTick);
             });
         });
     }
@@ -38,8 +39,8 @@ public class BetterAnimationsCollectionClient implements ClientModConstructor {
 
     @Override
     public void onRegisterLayerDefinitions(LayerDefinitionsContext context) {
-        ModelElements.forEach((ModelElement modelElement) -> {
-            modelElement.onRegisterLayerDefinitions(context);
+        ModelElements.forEach((Holder<ModelElement> holder) -> {
+            holder.value().onRegisterLayerDefinitions(context);
         });
     }
 

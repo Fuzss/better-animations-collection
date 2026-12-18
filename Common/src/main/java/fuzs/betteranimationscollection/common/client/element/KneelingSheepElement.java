@@ -25,15 +25,6 @@ public class KneelingSheepElement extends SingletonModelElement<Sheep, SheepRend
     }
 
     @Override
-    public String[] getDescriptionComponent() {
-        return new String[]{
-                "This one is pretty kneat. It makes sheep actually bend down to eat grass.",
-                "It's no longer just their head lowering, their whole body lowers down to get a sweet sample of that succulent cellulose.",
-                "Did you notice their KNEES bend too when they kneel?"
-        };
-    }
-
-    @Override
     protected void setAnimatedModel(LivingEntityRenderer<?, SheepRenderState, SheepModel> entityRenderer, EntityRendererProvider.Context context) {
         if (entityRenderer instanceof AgeableMobRenderer<?, ?, ?> ageableMobRenderer) {
             this.setAnimatedAgeableModel(ageableMobRenderer,

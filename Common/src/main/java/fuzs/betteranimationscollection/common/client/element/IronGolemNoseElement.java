@@ -21,14 +21,6 @@ public class IronGolemNoseElement extends SingletonModelElement<IronGolem, IronG
     }
 
     @Override
-    public String[] getDescriptionComponent() {
-        return new String[]{
-                "A subtle change; this makes iron golems wiggle their big noses whenever they're hurt.",
-                "Exactly the same animation as for villagers, except for iron golems!"
-        };
-    }
-
-    @Override
     protected void setAnimatedModel(LivingEntityRenderer<?, IronGolemRenderState, IronGolemModel> entityRenderer, EntityRendererProvider.Context context) {
         entityRenderer.model = new IronGolemNoseModel(context.bakeLayer(this.animatedIronGolem));
     }

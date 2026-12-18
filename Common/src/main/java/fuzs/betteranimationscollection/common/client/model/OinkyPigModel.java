@@ -1,5 +1,6 @@
 package fuzs.betteranimationscollection.common.client.model;
 
+import fuzs.betteranimationscollection.common.client.element.ModelElements;
 import fuzs.betteranimationscollection.common.client.element.OinkyPigElement;
 import fuzs.betteranimationscollection.common.client.element.SoundBasedElement;
 import fuzs.puzzleslib.common.api.client.renderer.v2.RenderStateExtraData;
@@ -60,11 +61,12 @@ public class OinkyPigModel extends PigModel {
             this.snout.y -= Mth.sin(soundTime * (Mth.PI / 8.0F));
         }
 
-        this.rightEar.visible = OinkyPigElement.floatyEars;
-        this.leftEar.visible = OinkyPigElement.floatyEars;
-        if (OinkyPigElement.floatyEars) {
+        OinkyPigElement element = ModelElements.OINKY_PIG.value();
+        this.rightEar.visible = element.floatyEars;
+        this.leftEar.visible = element.floatyEars;
+        if (element.floatyEars) {
             float flapAnimationPos = state.ageInTicks * 0.1F + state.walkAnimationPos * 0.5F;
-            float flapAnimationSpeed = 0.08F + state.walkAnimationSpeed * OinkyPigElement.earAnimationSpeed * 0.04F;
+            float flapAnimationSpeed = 0.08F + state.walkAnimationSpeed * element.earAnimationSpeed * 0.04F;
             this.rightEar.zRot = (-(float) Math.PI / 6.0F) - Mth.cos(flapAnimationPos * 1.2F) * flapAnimationSpeed;
             this.leftEar.zRot = ((float) Math.PI / 6.0F) + Mth.cos(flapAnimationPos) * flapAnimationSpeed;
         }

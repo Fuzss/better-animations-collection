@@ -23,11 +23,6 @@ public class SnowGolemStickElement extends SoundBasedElement<SnowGolem, LivingEn
     }
 
     @Override
-    public String[] getDescriptionComponent() {
-        return new String[]{"This makes a snowman's arm swing when it throws a snowball."};
-    }
-
-    @Override
     protected void setAnimatedModel(LivingEntityRenderer<?, LivingEntityRenderState, SnowGolemModel> entityRenderer, EntityRendererProvider.Context context) {
         entityRenderer.model = new SnowGolemStickModel(context.bakeLayer(this.animatedSnowGolem));
     }

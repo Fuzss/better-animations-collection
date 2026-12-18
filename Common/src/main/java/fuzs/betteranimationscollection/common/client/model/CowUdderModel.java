@@ -1,6 +1,7 @@
 package fuzs.betteranimationscollection.common.client.model;
 
 import fuzs.betteranimationscollection.common.client.element.CowUdderElement;
+import fuzs.betteranimationscollection.common.client.element.ModelElements;
 import net.minecraft.client.model.animal.cow.ColdCowModel;
 import net.minecraft.client.model.animal.cow.CowModel;
 import net.minecraft.client.model.animal.cow.WarmCowModel;
@@ -71,14 +72,15 @@ public class CowUdderModel extends CowModel {
     @Override
     public void setupAnim(LivingEntityRenderState renderState) {
         super.setupAnim(renderState);
+        CowUdderElement element = ModelElements.WOBBLY_COW_UDDER.value();
         this.utter.xRot = Mth.sin(renderState.walkAnimationPos * 0.5F) * renderState.walkAnimationSpeed
-                * CowUdderElement.animationSpeed * 0.05F;
+                * element.animationSpeed * 0.05F;
         this.utter.yRot =
-                Mth.cos(renderState.walkAnimationPos) * renderState.walkAnimationSpeed * CowUdderElement.animationSpeed
+                Mth.cos(renderState.walkAnimationPos) * renderState.walkAnimationSpeed * element.animationSpeed
                         * 0.125F;
-        this.utter.visible = !renderState.isBaby || CowUdderElement.calfUtter;
+        this.utter.visible = !renderState.isBaby || element.calfUtter;
         for (ModelPart renderer : this.nipples) {
-            renderer.visible = CowUdderElement.showNipples;
+            renderer.visible = element.showNipples;
         }
     }
 }

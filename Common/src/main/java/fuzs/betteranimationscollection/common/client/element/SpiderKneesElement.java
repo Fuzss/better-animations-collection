@@ -18,13 +18,6 @@ public class SpiderKneesElement extends SingletonModelElement<Spider, LivingEnti
     }
 
     @Override
-    public String[] getDescriptionComponent() {
-        return new String[]{
-                "A truly stunning visual addition. Spiders now finally have the knees they've always dreamed of."
-        };
-    }
-
-    @Override
     protected void setAnimatedModel(LivingEntityRenderer<?, LivingEntityRenderState, SpiderModel> entityRenderer, EntityRendererProvider.Context context) {
         entityRenderer.model = new SpiderKneesModel(context.bakeLayer(this.animatedSpider));
     }

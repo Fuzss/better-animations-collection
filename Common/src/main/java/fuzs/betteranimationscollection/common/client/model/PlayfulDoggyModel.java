@@ -1,5 +1,6 @@
 package fuzs.betteranimationscollection.common.client.model;
 
+import fuzs.betteranimationscollection.common.client.element.ModelElements;
 import fuzs.betteranimationscollection.common.client.element.PlayfulDoggyElement;
 import net.minecraft.client.model.animal.wolf.AdultWolfModel;
 import net.minecraft.client.model.geom.ModelPart;
@@ -45,7 +46,7 @@ public class PlayfulDoggyModel extends AdultWolfModel {
 
     public static MeshDefinition createAnimatedBodyLayer(CubeDeformation cubeDeformation) {
         MeshDefinition meshDefinition = AdultWolfModel.createBodyLayer(cubeDeformation);
-        modifyMesh(meshDefinition.getRoot(), cubeDeformation, PlayfulDoggyElement.fluffyTail);
+        modifyMesh(meshDefinition.getRoot(), cubeDeformation, ModelElements.PLAYFUL_DOGGY.value().fluffyTail);
         return meshDefinition;
     }
 
@@ -94,7 +95,8 @@ public class PlayfulDoggyModel extends AdultWolfModel {
     @Override
     public void setupAnim(WolfRenderState renderState) {
         super.setupAnim(renderState);
-        if (renderState.isSitting && PlayfulDoggyElement.sittingAnim.lieDown()) {
+        PlayfulDoggyElement element = ModelElements.PLAYFUL_DOGGY.value();
+        if (renderState.isSitting && element.sittingAnim.lieDown()) {
             // designed to go on top the vanilla super call (where to model is positioned for sitting)
             // full x, y, z values for every model part from adult model remain present as comment above
             float ageScale = renderState.ageScale;
@@ -129,7 +131,7 @@ public class PlayfulDoggyModel extends AdultWolfModel {
             this.leftFrontLeg.yRot = -0.15F;
             this.head.y += 3.5F * ageScale;
 
-            float rollAnim = PlayfulDoggyElement.getRollAnimScale(renderState) * PlayfulDoggyElement.MAX_ROLL_ANIM;
+            float rollAnim = element.getRollAnimScale(renderState) * PlayfulDoggyElement.MAX_ROLL_ANIM;
             if (rollAnim != 0.0F) {
                 this.rightHindLeg.xRot += rollAnim * 1.5F;
                 this.leftHindLeg.xRot += rollAnim * 1.5F;
@@ -147,6 +149,7 @@ public class PlayfulDoggyModel extends AdultWolfModel {
     }
 
     private void setupTailAnim(WolfRenderState renderState) {
+        PlayfulDoggyElement element = ModelElements.PLAYFUL_DOGGY.value();
         float progress = renderState.ageInTicks / 3.978873F;
         float magnitude = (0.5F + Math.max(renderState.walkAnimationSpeed, renderState.headRollAngle * 1.5F)) * 0.25F;
         float amplitude = renderState.walkAnimationPos * 0.6662F + progress * 0.6662F;
@@ -156,14 +159,14 @@ public class PlayfulDoggyModel extends AdultWolfModel {
             for (int i = 0; i < this.realTailParts.length; i++) {
                 this.realTailParts[i].zRot = 0.0F;
                 this.realTailParts[i].xRot =
-                        Mth.sin(amplitude - (float) (i + 1) * PlayfulDoggyElement.animationSpeed * 0.15F) * magnitude;
+                        Mth.sin(amplitude - (float) (i + 1) * element.animationSpeed * 0.15F) * magnitude;
             }
         } else {
             this.tail.yRot = Mth.sin(amplitude) * magnitude;
             for (int i = 0; i < this.realTailParts.length; i++) {
                 this.realTailParts[i].xRot = 0.0F;
                 this.realTailParts[i].zRot =
-                        Mth.sin(amplitude - (float) (i + 1) * PlayfulDoggyElement.animationSpeed * 0.15F) * magnitude;
+                        Mth.sin(amplitude - (float) (i + 1) * element.animationSpeed * 0.15F) * magnitude;
             }
         }
     }

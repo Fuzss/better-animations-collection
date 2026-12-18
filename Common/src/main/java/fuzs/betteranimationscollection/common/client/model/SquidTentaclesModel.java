@@ -1,5 +1,6 @@
 package fuzs.betteranimationscollection.common.client.model;
 
+import fuzs.betteranimationscollection.common.client.element.ModelElements;
 import fuzs.betteranimationscollection.common.client.element.SquidTentaclesElement;
 import fuzs.puzzleslib.common.api.client.renderer.v2.RenderStateExtraData;
 import net.minecraft.client.model.animal.squid.SquidModel;
@@ -67,6 +68,7 @@ public class SquidTentaclesModel extends SquidModel {
     @Override
     public void setupAnim(SquidRenderState renderState) {
         super.setupAnim(renderState);
+        SquidTentaclesElement element = ModelElements.SQUIGGLY_SQUID_TENTACLES.value();
         float progress = renderState.tentacleAngle / 1.75F;
         Vec3 deltaMovement = RenderStateExtraData.getOrDefault(renderState,
                 SquidTentaclesElement.DELTA_MOVEMENT_PROPERTY,
@@ -83,7 +85,7 @@ public class SquidTentaclesModel extends SquidModel {
             for (int j = 0; j < this.tentacleParts[i].length; j++) {
                 this.tentacleParts[i][j].xRot =
                         -renderState.tentacleAngle * 0.375F + (float) Math.sin(progress + (float) (j + 1)) * magnitude;
-                this.tentacleParts[i][j].visible = j < SquidTentaclesElement.tentaclesLength;
+                this.tentacleParts[i][j].visible = j < element.tentaclesLength;
             }
         }
     }

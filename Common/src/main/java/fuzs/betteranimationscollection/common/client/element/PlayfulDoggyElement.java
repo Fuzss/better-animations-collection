@@ -2,7 +2,7 @@ package fuzs.betteranimationscollection.common.client.element;
 
 import fuzs.betteranimationscollection.common.client.model.PlayfulDoggyModel;
 import fuzs.puzzleslib.common.api.client.core.v1.context.LayerDefinitionsContext;
-import fuzs.puzzleslib.common.api.config.v3.ValueCallback;
+import fuzs.puzzleslib.common.api.config.v3.Config;
 import net.minecraft.client.model.animal.wolf.AdultWolfModel;
 import net.minecraft.client.model.animal.wolf.WolfModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
@@ -16,16 +16,25 @@ import net.minecraft.client.renderer.entity.layers.WolfArmorLayer;
 import net.minecraft.client.renderer.entity.state.WolfRenderState;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.animal.wolf.Wolf;
-import net.neoforged.neoforge.common.ModConfigSpec;
 import org.jspecify.annotations.Nullable;
 
 public class PlayfulDoggyElement extends SingletonModelElement<Wolf, WolfRenderState, WolfModel> {
     public static final float MAX_ROLL_ANIM = 0.15F * Mth.PI;
 
-    public static int tailLength;
-    public static boolean fluffyTail;
-    public static int animationSpeed;
-    public static SittingAnim sittingAnim;
+    @Config(description = "Define tail length.")
+    @Config.IntRange(min = 1, max = PlayfulDoggyModel.WOLF_TAIL_LENGTH)
+    public int tailLength = PlayfulDoggyModel.WOLF_TAIL_LENGTH;
+    @Config(description = "Make wolf tail fluffy.")
+    public boolean fluffyTail = true;
+    @Config(description = "Animation swing speed for tail.")
+    @Config.IntRange(min = 1, max = 20)
+    public int animationSpeed = 5;
+    @Config(name = "sitting_behaviour", description = {
+            "Pose and behaviour when sitting.",
+            "By default makes wolves lie down instead, and roll over when a nearby player is holding a piece meat."
+    })
+    public SittingAnim sittingAnim = SittingAnim.LIE_DOWN_AND_BEG_FOR_MEAT;
+    private boolean lastFluffyTail = this.fluffyTail;
 
     private final ModelLayerLocation animatedWolf;
     private final ModelLayerLocation animatedWolfArmor;
@@ -34,14 +43,6 @@ public class PlayfulDoggyElement extends SingletonModelElement<Wolf, WolfRenderS
         super(Wolf.class, WolfRenderState.class, AdultWolfModel.class);
         this.animatedWolf = this.registerModelLayer("animated_wolf");
         this.animatedWolfArmor = this.registerModelLayer("animated_wolf", "armor");
-    }
-
-    @Override
-    public String[] getDescriptionComponent() {
-        return new String[]{
-                "Changes wolf tails to be fluffier and flowier, wagging realistically while they stand and run.",
-                "Also makes tamed wolves lie down instead of sitting. Hold up some meat and they'll roll over, too."
-        };
     }
 
     @Override
@@ -72,9 +73,9 @@ public class PlayfulDoggyElement extends SingletonModelElement<Wolf, WolfRenderS
                         32));
     }
 
-    public static float getRollAnimScale(WolfRenderState renderState) {
-        if (renderState.isSitting && PlayfulDoggyElement.sittingAnim.rollOver()) {
-            if (PlayfulDoggyElement.sittingAnim.begForMeat()) {
+    public float getRollAnimScale(WolfRenderState renderState) {
+        if (renderState.isSitting && this.sittingAnim.rollOver()) {
+            if (this.sittingAnim.begForMeat()) {
                 return renderState.headRollAngle >= 1.0E-4F ? renderState.headRollAngle / MAX_ROLL_ANIM : 0.0F;
             } else {
                 return 1.0F;
@@ -85,24 +86,12 @@ public class PlayfulDoggyElement extends SingletonModelElement<Wolf, WolfRenderS
     }
 
     @Override
-    public void setupModelConfig(ModConfigSpec.Builder builder, ValueCallback callback) {
-        callback.accept(builder.comment("Define tail length.")
-                .defineInRange("tail_length",
-                        PlayfulDoggyModel.WOLF_TAIL_LENGTH,
-                        1,
-                        PlayfulDoggyModel.WOLF_TAIL_LENGTH), v -> tailLength = v);
-        callback.accept(builder.comment("Make wolf tail fluffy.").define("fluffy_tail", true), v -> {
-            if (fluffyTail != v) {
-                this.markChanged();
-            }
-
-            fluffyTail = v;
-        });
-        callback.accept(builder.comment("Animation swing speed for tail.").defineInRange("animation_speed", 5, 1, 20),
-                v -> animationSpeed = v);
-        callback.accept(builder.comment("Pose and behaviour when sitting.",
-                        "By default makes wolves lie down instead, and roll over when a nearby player is holding a piece meat.")
-                .defineEnum("sitting_behaviour", SittingAnim.LIE_DOWN_AND_BEG_FOR_MEAT), v -> sittingAnim = v);
+    public void afterConfigReload() {
+        super.afterConfigReload();
+        if (this.fluffyTail != this.lastFluffyTail) {
+            this.lastFluffyTail = this.fluffyTail;
+            this.markChanged();
+        }
     }
 
     public enum SittingAnim {

@@ -1,6 +1,7 @@
 package fuzs.betteranimationscollection.common.client.model;
 
 import fuzs.betteranimationscollection.common.client.element.GhastTentaclesElement;
+import fuzs.betteranimationscollection.common.client.element.ModelElements;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
@@ -55,12 +56,13 @@ public class GhastTentaclesModel extends GhastModel {
     @Override
     public void setupAnim(GhastRenderState state) {
         super.setupAnim(state);
-        float speed = 1.0F / (float) GhastTentaclesElement.animationSpeed;
+        GhastTentaclesElement element = ModelElements.WIGGLY_GHAST_TENTACLES.value();
+        float speed = 1.0F / (float) element.animationSpeed;
         RandomSource randomSource = RandomSource.create(1660L);
         for (int i = 0; i < this.tentacles.length; i++) {
             this.tentacles[i].xRot = speed * Mth.sin(state.ageInTicks * speed + (float) i) + 0.4F;
-            int randomLength = randomSource.nextInt(GhastTentaclesElement.maxTentaclesLength / 2)
-                    + GhastTentaclesElement.maxTentaclesLength / 2 + 1;
+            int randomLength = randomSource.nextInt(element.maxTentaclesLength / 2)
+                    + element.maxTentaclesLength / 2 + 1;
             for (int j = 0; j < this.tentacleParts[i].length; j++) {
                 this.tentacleParts[i][j].xRot =
                         speed * Mth.sin(state.ageInTicks * speed + (float) i - (float) j / 2.0F);

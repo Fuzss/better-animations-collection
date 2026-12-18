@@ -32,14 +32,6 @@ public class VillagerNoseElement extends SoundBasedElement<AbstractVillager, Vil
     }
 
     @Override
-    public String[] getDescriptionComponent() {
-        return new String[]{
-                "A subtle change; this makes villagers wiggle their big noses whenever they make their iconic sound.",
-                "It's a small change, but who doesn't get a kick out of it?"
-        };
-    }
-
-    @Override
     protected void setAnimatedModel(LivingEntityRenderer<?, VillagerRenderState, VillagerModel> entityRenderer, EntityRendererProvider.Context context) {
         if (entityRenderer instanceof AgeableMobRenderer<?, ?, ?> ageableMobRenderer) {
             this.setAnimatedAgeableModel(ageableMobRenderer,

@@ -1,6 +1,7 @@
 package fuzs.betteranimationscollection.common.client.model;
 
 import fuzs.betteranimationscollection.common.client.element.CatTailElement;
+import fuzs.betteranimationscollection.common.client.element.ModelElements;
 import net.minecraft.client.model.animal.feline.AdultCatModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.entity.state.CatRenderState;
@@ -23,12 +24,13 @@ public class CatTailModel extends AdultCatModel {
         this.tail.z = this.tail1.z;
         this.tail.xRot = this.tail1.xRot;
         this.tail.yRot = 0.0F;
+        CatTailElement element = ModelElements.CURLY_CAT_TAIL.value();
         if (renderState.isSitting) {
             this.tail.yRot = -1.0F;
             for (int i = 0; i < this.tailParts.length; i++) {
                 this.tailParts[i].xRot = 0.0F;
                 this.tailParts[i].zRot = (15.0F - (float) i) / 50.0F;
-                this.tailParts[i].visible = i < CatTailElement.tailLength;
+                this.tailParts[i].visible = i < element.tailLength;
             }
         } else {
             OcelotTailModel.setupTailAnim(this.tail,
@@ -36,8 +38,8 @@ public class CatTailModel extends AdultCatModel {
                     renderState.walkAnimationPos,
                     renderState.walkAnimationSpeed,
                     renderState.ageInTicks,
-                    CatTailElement.animationSpeed,
-                    CatTailElement.tailLength);
+                    element.animationSpeed,
+                    element.tailLength);
         }
     }
 }

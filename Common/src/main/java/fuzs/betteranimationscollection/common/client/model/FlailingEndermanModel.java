@@ -1,6 +1,7 @@
 package fuzs.betteranimationscollection.common.client.model;
 
 import fuzs.betteranimationscollection.common.client.element.FlailingEndermanElement;
+import fuzs.betteranimationscollection.common.client.element.ModelElements;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
@@ -58,8 +59,9 @@ public class FlailingEndermanModel extends EndermanModel<EndermanRenderState> {
     @Override
     public void setupAnim(EndermanRenderState state) {
         super.setupAnim(state);
-        if (state.isCreepy && (state.carriedBlock.isEmpty() || FlailingEndermanElement.whileCarrying)) {
-            final float animationSpeed = FlailingEndermanElement.animationSpeed * 0.025F;
+        FlailingEndermanElement element = ModelElements.ARM_FLAILING_ENDERMAN.value();
+        if (state.isCreepy && (state.carriedBlock.isEmpty() || element.whileCarrying)) {
+            final float animationSpeed = element.animationSpeed * 0.025F;
             if (state.carriedBlock.isEmpty()) {
                 this.rightArm.zRot = 2.6F;
                 this.leftArm.zRot = -2.6F;

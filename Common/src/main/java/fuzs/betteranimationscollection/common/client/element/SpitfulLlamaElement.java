@@ -26,13 +26,6 @@ public class SpitfulLlamaElement extends SoundBasedElement<Llama, LlamaRenderSta
     }
 
     @Override
-    public String[] getDescriptionComponent() {
-        return new String[]{
-                "This one makes llamas open their mouth when spitting. How have they been doing that before?!"
-        };
-    }
-
-    @Override
     protected void setAnimatedModel(LivingEntityRenderer<?, LlamaRenderState, LlamaModel> entityRenderer, EntityRendererProvider.Context context) {
         if (entityRenderer instanceof AgeableMobRenderer<?, ?, ?> ageableMobRenderer) {
             this.setAnimatedAgeableModel(ageableMobRenderer,

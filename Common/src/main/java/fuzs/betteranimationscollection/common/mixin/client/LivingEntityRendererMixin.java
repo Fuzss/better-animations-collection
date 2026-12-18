@@ -2,6 +2,7 @@ package fuzs.betteranimationscollection.common.mixin.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import fuzs.betteranimationscollection.common.client.element.ModelElements;
 import fuzs.betteranimationscollection.common.client.element.PlayfulDoggyElement;
 import fuzs.betteranimationscollection.common.client.model.PlayfulDoggyModel;
 import net.minecraft.client.model.EntityModel;
@@ -28,7 +29,7 @@ abstract class LivingEntityRendererMixin<T extends LivingEntity, S extends Livin
     protected void setupRotations(S state, PoseStack poseStack, float bodyRot, float entityScale, CallbackInfo callback) {
         // patch this in here, as modded renderers using the wolf model must not necessarily extend WolfRenderer
         if (this.getModel() instanceof PlayfulDoggyModel && state instanceof WolfRenderState wolfRenderState) {
-            float rollAnimScale = PlayfulDoggyElement.getRollAnimScale(wolfRenderState);
+            float rollAnimScale = ModelElements.PLAYFUL_DOGGY.value().getRollAnimScale(wolfRenderState);
             if (rollAnimScale != 0.0F) {
                 poseStack.translate(0.25F * rollAnimScale, 0.23F * rollAnimScale, 0.0F);
                 poseStack.rotate(Axis.ZP.rotationDegrees(180.0F * rollAnimScale * PlayfulDoggyElement.MAX_ROLL_ANIM));

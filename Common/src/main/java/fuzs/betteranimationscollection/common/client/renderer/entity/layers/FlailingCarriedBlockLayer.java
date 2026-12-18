@@ -2,6 +2,7 @@ package fuzs.betteranimationscollection.common.client.renderer.entity.layers;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import fuzs.betteranimationscollection.common.client.element.FlailingEndermanElement;
+import fuzs.betteranimationscollection.common.client.element.ModelElements;
 import fuzs.betteranimationscollection.common.client.model.FlailingEndermanModel;
 import net.minecraft.client.model.monster.enderman.EndermanModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -29,8 +30,9 @@ public class FlailingCarriedBlockLayer extends CarriedBlockLayer {
 
     private float getFlailAmount(EndermanRenderState renderState) {
         float flailAmount = 0.0F;
-        if (FlailingEndermanElement.whileCarrying && renderState.isCreepy) {
-            float animationSpeed = FlailingEndermanElement.animationSpeed * 0.025F;
+        FlailingEndermanElement element = ModelElements.ARM_FLAILING_ENDERMAN.value();
+        if (element.whileCarrying && renderState.isCreepy) {
+            float animationSpeed = element.animationSpeed * 0.025F;
             float totalAngle = 0.0F;
             for (int i = 0; i < FlailingEndermanModel.ENDERMAN_ARM_LENGTH; i++) {
                 int j = i > FlailingEndermanModel.ENDERMAN_ARM_LENGTH / 2 ?

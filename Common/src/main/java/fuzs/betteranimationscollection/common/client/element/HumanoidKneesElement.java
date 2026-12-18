@@ -34,6 +34,7 @@ public class HumanoidKneesElement extends ModelElement {
     private final ArmorModelSet<ModelLayerLocation> animatedPiglinArmor;
 
     public HumanoidKneesElement() {
+        super((false));
         this.animatedZombie = this.registerModelLayer("animated_zombie");
         this.animatedZombieArmor = this.registerArmorSet("animated_zombie");
         this.animatedDrowned = this.registerModelLayer("animated_drowned");
@@ -41,19 +42,6 @@ public class HumanoidKneesElement extends ModelElement {
         this.animatedDrownedArmor = this.registerArmorSet("animated_drowned");
         this.animatedPiglin = this.registerModelLayer("animated_piglin");
         this.animatedPiglinArmor = this.registerArmorSet("animated_piglin");
-    }
-
-    @Override
-    public boolean getDefaultState() {
-        return false;
-    }
-
-    @Override
-    public String[] getDescriptionComponent() {
-        return new String[]{
-                "This one makes the knees of zombie-like and piglin-like mobs bend when they walk around.",
-                "Looks pretty fluid and nice. You'll like it, trust me."
-        };
     }
 
     @Override

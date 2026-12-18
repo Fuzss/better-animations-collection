@@ -2,8 +2,9 @@ package fuzs.betteranimationscollection.common.client.element;
 
 import fuzs.betteranimationscollection.common.BetterAnimationsCollection;
 import fuzs.puzzleslib.common.api.client.core.v1.context.LayerDefinitionsContext;
-import fuzs.puzzleslib.common.api.client.init.v1.ModelLayerFactory;
-import fuzs.puzzleslib.common.api.config.v3.ValueCallback;
+import fuzs.puzzleslib.common.api.client.init.v2.model.ModelLayerFactory;
+import fuzs.puzzleslib.common.api.config.v3.Config;
+import fuzs.puzzleslib.common.api.config.v3.ConfigCore;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.renderer.entity.AgeableMobRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -13,24 +14,26 @@ import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.entity.Entity;
-import net.neoforged.neoforge.common.ModConfigSpec;
 import org.jspecify.annotations.Nullable;
 
 import java.util.function.Function;
 
-public abstract class ModelElement implements ModelLayerFactory {
-    private boolean isEnabled = true;
+public abstract class ModelElement implements ConfigCore, ModelLayerFactory {
+    @Config(description = "Enable this animation.")
+    public boolean enabled;
+    private boolean lastEnabled;
     private boolean markedChanged;
+
+    public ModelElement() {
+        this(true);
+    }
+
+    public ModelElement(boolean enabled) {
+        this.enabled = this.lastEnabled = enabled;
+    }
 
     protected static <T> ContextKey<T> key(String path) {
         return new ContextKey<>(BetterAnimationsCollection.id(path));
-    }
-
-    public void setEnabled(boolean isEnabled) {
-        if (isEnabled != this.isEnabled) {
-            this.isEnabled = isEnabled;
-            this.markChanged();
-        }
     }
 
     protected void markChanged() {
@@ -46,15 +49,17 @@ public abstract class ModelElement implements ModelLayerFactory {
         }
     }
 
-    public boolean getDefaultState() {
-        return true;
+    @Override
+    public void afterConfigReload() {
+        if (this.enabled != this.lastEnabled) {
+            this.lastEnabled = this.enabled;
+            this.markChanged();
+        }
     }
-
-    public abstract String[] getDescriptionComponent();
 
     public final void onApplyModelAnimations(LivingEntityRenderer<?, ?, ?> entityRenderer, EntityRendererProvider.Context context) {
         this.markedChanged = false;
-        if (this.isEnabled) {
+        if (this.enabled) {
             this.applyModelAnimations(entityRenderer, context);
         }
     }
@@ -78,10 +83,6 @@ public abstract class ModelElement implements ModelLayerFactory {
     public abstract void onRegisterLayerDefinitions(LayerDefinitionsContext context);
 
     public void onExtractRenderState(Entity entity, EntityRenderState renderState, float partialTick) {
-        // NO-OP
-    }
-
-    public void setupModelConfig(ModConfigSpec.Builder builder, ValueCallback callback) {
         // NO-OP
     }
 

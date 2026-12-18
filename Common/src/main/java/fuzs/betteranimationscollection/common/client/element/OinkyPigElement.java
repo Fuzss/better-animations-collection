@@ -3,7 +3,7 @@ package fuzs.betteranimationscollection.common.client.element;
 import com.google.common.collect.Maps;
 import fuzs.betteranimationscollection.common.client.model.OinkyPigModel;
 import fuzs.puzzleslib.common.api.client.core.v1.context.LayerDefinitionsContext;
-import fuzs.puzzleslib.common.api.config.v3.ValueCallback;
+import fuzs.puzzleslib.common.api.config.v3.Config;
 import net.minecraft.client.model.AdultAndBabyModelPair;
 import net.minecraft.client.model.animal.pig.PigModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
@@ -20,14 +20,16 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.animal.pig.Pig;
 import net.minecraft.world.entity.animal.pig.PigSoundVariants;
 import net.minecraft.world.entity.animal.pig.PigVariant;
-import net.neoforged.neoforge.common.ModConfigSpec;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Map;
 
 public class OinkyPigElement extends SoundBasedElement<Pig, PigRenderState, PigModel> {
-    public static boolean floatyEars;
-    public static int earAnimationSpeed;
+    @Config(description = "Fancy ears for pigs, just like piglins have them.")
+    public boolean floatyEars = true;
+    @Config(description = "Animation swing speed for ear floatiness.")
+    @Config.IntRange(min = 1, max = 20)
+    public int earAnimationSpeed = 10;
 
     private final ModelLayerLocation animatedPig;
     private final ModelLayerLocation animatedColdPig;
@@ -37,17 +39,10 @@ public class OinkyPigElement extends SoundBasedElement<Pig, PigRenderState, PigM
         super(Pig.class,
                 PigRenderState.class,
                 PigModel.class,
-                SoundEvents.PIG_SOUNDS.get(PigSoundVariants.SoundSet.CLASSIC).adultSounds().ambientSound().value());
+                SoundEvents.PIG_SOUNDS.get(PigSoundVariants.SoundSet.CLASSIC).adultSounds().ambientSound().orElseThrow().value());
         this.animatedPig = this.registerModelLayer("animated_pig");
         this.animatedColdPig = this.registerModelLayer("animated_cold_pig");
         this.animatedPigSaddle = this.registerModelLayer("animated_pig", "saddle");
-    }
-
-    @Override
-    public String[] getDescriptionComponent() {
-        return new String[]{
-                "This makes the udders on cows wobble around when they walk.", "Also makes their udders have nipples."
-        };
     }
 
     @Override
@@ -88,14 +83,5 @@ public class OinkyPigElement extends SoundBasedElement<Pig, PigRenderState, PigM
                 () -> OinkyPigModel.createAnimatedColdBodyLayer(CubeDeformation.NONE));
         context.registerLayerDefinition(this.animatedPigSaddle,
                 () -> OinkyPigModel.createAnimatedBodyLayer(new CubeDeformation(0.5F)));
-    }
-
-    @Override
-    public void setupModelConfig(ModConfigSpec.Builder builder, ValueCallback callback) {
-        super.setupModelConfig(builder, callback);
-        callback.accept(builder.comment("Fancy ears for pigs, just like piglins have them.")
-                .define("floaty_ears", true), v -> floatyEars = v);
-        callback.accept(builder.comment("Animation swing speed for ear floatiness.")
-                .defineInRange("ear_animation_speed", 10, 1, 20), v -> earAnimationSpeed = v);
     }
 }

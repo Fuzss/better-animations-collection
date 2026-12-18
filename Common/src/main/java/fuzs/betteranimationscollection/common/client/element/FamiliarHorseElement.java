@@ -39,14 +39,6 @@ public class FamiliarHorseElement extends ModelElement {
     }
 
     @Override
-    public String[] getDescriptionComponent() {
-        return new String[]{
-                "Makes horses more lively again, just like they used to be in older versions.",
-                "Does this by adding back their mouth and knees while staying true to the vanilla model style."
-        };
-    }
-
-    @Override
     protected void applyModelAnimations(LivingEntityRenderer<?, ?, ?> entityRenderer, EntityRendererProvider.Context context) {
         // Only support horses, donkeys, and mules; otherwise this becomes needlessly complex.
         if (entityRenderer.getModel().getClass() == HorseModel.class) {

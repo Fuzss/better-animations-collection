@@ -3,7 +3,7 @@ package fuzs.betteranimationscollection.common.client.element;
 import fuzs.betteranimationscollection.common.client.model.CatTailModel;
 import fuzs.betteranimationscollection.common.client.model.OcelotTailModel;
 import fuzs.puzzleslib.common.api.client.core.v1.context.LayerDefinitionsContext;
-import fuzs.puzzleslib.common.api.config.v3.ValueCallback;
+import fuzs.puzzleslib.common.api.config.v3.Config;
 import net.minecraft.client.model.animal.feline.AbstractFelineModel;
 import net.minecraft.client.model.animal.feline.AdultCatModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
@@ -15,12 +15,15 @@ import net.minecraft.client.renderer.entity.layers.CatCollarLayer;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.state.CatRenderState;
 import net.minecraft.world.entity.animal.feline.Cat;
-import net.neoforged.neoforge.common.ModConfigSpec;
 import org.jspecify.annotations.Nullable;
 
 public class CatTailElement extends SingletonModelElement<Cat, CatRenderState, AbstractFelineModel<CatRenderState>> {
-    public static int tailLength;
-    public static int animationSpeed;
+    @Config(description = "Define tail length.")
+    @Config.IntRange(min = 1, max = OcelotTailModel.OCELOT_TAIL_LENGTH)
+    public int tailLength = OcelotTailModel.OCELOT_TAIL_LENGTH;
+    @Config(description = "Animation swing speed for tail.")
+    @Config.IntRange(min = 1, max = 20)
+    public int animationSpeed = 7;
 
     private final ModelLayerLocation animatedCat;
     private final ModelLayerLocation animatedCatCollar;
@@ -29,14 +32,6 @@ public class CatTailElement extends SingletonModelElement<Cat, CatRenderState, A
         super(Cat.class, CatRenderState.class, AdultCatModel.class);
         this.animatedCat = this.registerModelLayer("animated_cat");
         this.animatedCatCollar = this.registerModelLayer("animated_cat", "collar");
-    }
-
-    @Override
-    public String[] getDescriptionComponent() {
-        return new String[]{
-                "Takes away the stick tails of the current cats and gives them something nicer instead.",
-                "Fully animated flowing tails that move while they stand or run, and even curl around their bodies when they sit."
-        };
     }
 
     @Override
@@ -62,16 +57,5 @@ public class CatTailElement extends SingletonModelElement<Cat, CatRenderState, A
                 () -> OcelotTailModel.createAnimatedBodyMesh(CubeDeformation.NONE));
         context.registerLayerDefinition(this.animatedCatCollar,
                 () -> OcelotTailModel.createAnimatedBodyMesh(new CubeDeformation(0.01F)));
-    }
-
-    @Override
-    public void setupModelConfig(ModConfigSpec.Builder builder, ValueCallback callback) {
-        callback.accept(builder.comment("Define tail length.")
-                .defineInRange("tail_length",
-                        OcelotTailModel.OCELOT_TAIL_LENGTH,
-                        1,
-                        OcelotTailModel.OCELOT_TAIL_LENGTH), v -> tailLength = v);
-        callback.accept(builder.comment("Animation swing speed for tail.").defineInRange("animation_speed", 7, 1, 20),
-                v -> animationSpeed = v);
     }
 }

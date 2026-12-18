@@ -99,22 +99,24 @@ public class RemoteSoundHandler {
         }
 
         @Override
-        public void onPlaySound(SoundInstance sound, WeighedSoundEvents soundEvent, float range) {
+        public void onPlaySound(SoundInstance sound, WeighedSoundEvents soundEvent, float range, boolean soundEngineLoaded) {
             // Check is necessary here, as sounds might be played in some menu when no world has been loaded yet.
             ClientLevel clientLevel = Minecraft.getInstance().level;
-            if (clientLevel != null) {
-                Class<? extends Mob> entityClazz = RemoteSoundHandler.this.ambientSounds.get(sound.getIdentifier());
-                if (entityClazz != null) {
-                    // accuracy is 1/8, so we center this and then apply #soundRange
-                    Vec3 position = new Vec3(sound.getX() + 0.0625, sound.getY() + 0.0625, sound.getZ() + 0.0625);
-                    double detectionRange = BetterAnimationsCollection.CONFIG.get(ClientConfig.class).soundDetectionRange;
-                    AABB axisAlignedBB = new AABB(position, position).inflate(detectionRange + 0.0625);
-                    List<? extends Mob> entities = clientLevel.getEntitiesOfClass(entityClazz, axisAlignedBB);
-                    entities.stream()
-                            .min((o1, o2) -> (int) Math.signum(
-                                    o1.position().distanceTo(position) - o2.position().distanceTo(position)))
-                            .ifPresent(entity -> entity.ambientSoundTime = -entity.getAmbientSoundInterval());
-                }
+            if (clientLevel == null) {
+                return;
+            }
+
+            Class<? extends Mob> entityClazz = RemoteSoundHandler.this.ambientSounds.get(sound.getIdentifier());
+            if (entityClazz != null) {
+                // accuracy is 1/8, so we center this and then apply #soundRange
+                Vec3 position = new Vec3(sound.getX() + 0.0625, sound.getY() + 0.0625, sound.getZ() + 0.0625);
+                double detectionRange = BetterAnimationsCollection.CONFIG.get(ClientConfig.class).soundDetectionRange;
+                AABB axisAlignedBB = new AABB(position, position).inflate(detectionRange + 0.0625);
+                List<? extends Mob> entities = clientLevel.getEntitiesOfClass(entityClazz, axisAlignedBB);
+                entities.stream()
+                        .min((o1, o2) -> (int) Math.signum(
+                                o1.position().distanceTo(position) - o2.position().distanceTo(position)))
+                        .ifPresent(entity -> entity.ambientSoundTime = -entity.getAmbientSoundInterval());
             }
         }
     }

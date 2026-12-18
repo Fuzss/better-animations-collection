@@ -1,5 +1,6 @@
 package fuzs.betteranimationscollection.common.client.model;
 
+import fuzs.betteranimationscollection.common.client.element.ModelElements;
 import fuzs.betteranimationscollection.common.client.element.OcelotTailElement;
 import net.minecraft.client.model.animal.feline.AdultOcelotModel;
 import net.minecraft.client.model.geom.ModelPart;
@@ -75,13 +76,14 @@ public class OcelotTailModel extends AdultOcelotModel {
         this.tail.y = this.tail1.y;
         this.tail.z = this.tail1.z;
         this.tail.xRot = this.tail1.xRot;
+        OcelotTailElement element = ModelElements.FLOWY_OCELOT_TAIL.value();
         setupTailAnim(this.tail,
                 this.tailParts,
                 renderState.walkAnimationPos,
                 renderState.walkAnimationSpeed,
                 renderState.ageInTicks,
-                OcelotTailElement.animationSpeed,
-                OcelotTailElement.tailLength);
+                element.animationSpeed,
+                element.tailLength);
     }
 
     public static void setupTailAnim(ModelPart tail, ModelPart[] tailParts, float limbSwing, float limbSwingAmount, float ageInTicks, int animationSpeed, int tailLength) {

@@ -18,14 +18,6 @@ public class MagmaCubeBurgerElement extends SingletonModelElement<MagmaCube, Sli
     }
 
     @Override
-    public String[] getDescriptionComponent() {
-        return new String[]{
-                "Adds a custom death animation to magma cubes, which causes their bodies to form into a pile of steamy, delicious hamburger patties when they die.",
-                "Unfortunately, you can't eat them because they're way too hot."
-        };
-    }
-
-    @Override
     protected void setAnimatedModel(LivingEntityRenderer<?, SlimeRenderState, MagmaCubeModel> entityRenderer, EntityRendererProvider.Context context) {
         entityRenderer.model = new MagmaCubeBurgerModel(context.bakeLayer(this.animatedMagmaCube));
     }
